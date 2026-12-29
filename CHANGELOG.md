@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/trowaflo/renovate-config/compare/v1.1.0...v1.1.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **ansible:** track roles and collections with a single rule ([#56](https://github.com/trowaflo/renovate-config/issues/56)) ([0649f4f](https://github.com/trowaflo/renovate-config/commit/0649f4fb8eedf6fe13eae63fc62b06689ba5bace))
+
 ## [1.1.0](https://github.com/trowaflo/renovate-config/compare/v1.0.1...v1.1.0) (2026-12-29)
 
 
