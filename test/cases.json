@@ -165,14 +165,16 @@
     ]
   },
   {
-    "why": "git roles pinned by SHA with a tag comment (MyRaspberry)",
+    "why": "git roles and collections pinned by SHA with a tag comment (MyRaspberry)",
     "preset": "ansible.json5", "manager": 1,
     "fixture": "MyRaspberry/requirements.yml",
     "deps": [
       { "depName": "storage_management", "packageName": "trowaflo/ansible-role-storage-management", "currentDigest": "bd06c2a2d60045b39f630c02999a654a61aa0753", "currentValue": "v1.0.7", "datasource": "github-tags" },
       { "depName": "node_exporter_management", "packageName": "trowaflo/ansible-role-node-exporter-management", "currentDigest": "a7b7964e36d0d57e2647c5f4b6096c6d22b5b997", "currentValue": "v1.1.2", "datasource": "github-tags" },
       { "depName": "package_management", "packageName": "trowaflo/ansible-role-package-management", "currentDigest": "c284c7a89a87eeecab43f047768e4b27407da53c", "currentValue": "v1.2.0", "datasource": "github-tags" },
-      { "depName": "user_management", "packageName": "trowaflo/ansible-role-user-management", "currentDigest": "a5292918bc3ec87ed5295529681f19ee0a1b0037", "currentValue": "v1.2.1", "datasource": "github-tags" }
+      { "depName": "user_management", "packageName": "trowaflo/ansible-role-user-management", "currentDigest": "a5292918bc3ec87ed5295529681f19ee0a1b0037", "currentValue": "v1.2.1", "datasource": "github-tags" },
+      { "depName": "ansible-collections/community.general", "currentDigest": "cc761228a823927e5e9e85a6d8b0683aa0269ddd", "currentValue": "14.1.0", "datasource": "github-tags" },
+      { "depName": "ansible-collections/ansible.posix", "currentDigest": "e98d9a0756458be1ac710988498000973889075c", "currentValue": "2.2.2", "datasource": "github-tags" }
     ]
   }
 ]
