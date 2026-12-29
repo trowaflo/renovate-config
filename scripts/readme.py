@@ -21,22 +21,22 @@ out = [
     "",
     "## 🚀 Quick Start",
     "",
-    "Add to your `renovate.json`, pinned to a release tag (see Releases):",
+    "Add to your `renovate.json`:",
     "",
     "```json",
     "{",
-    '  "extends": ["github>trowaflo/renovate-config#vX.Y.Z"]',
+    '  "extends": ["github>trowaflo/renovate-config"]',
     "}",
     "```",
     "",
-    "The tag also pins the sub-presets that `default.json` extends. Renovate proposes each new tag.",
+    "Presets are read from `main`: a merged change applies to every repository at its next Renovate run.",
     "",
     "## 📦 Available Presets",
     "",
 ]
 for f in presets:
     name = os.path.splitext(f)[0]
-    out += [f"### 🎯 {name}", "", "```json", f'"extends": ["github>trowaflo/renovate-config:{f}#vX.Y.Z"]', "```", ""]
+    out += [f"### 🎯 {name}", "", "```json", f'"extends": ["github>trowaflo/renovate-config:{f}"]', "```", ""]
 
 out += ["## 📋 Preset Details", "", "| Preset | Purpose | Auto-merge | Labels |", "|--------|---------|------------|--------|"]
 for f in sorted(glob.glob("*.json5")):

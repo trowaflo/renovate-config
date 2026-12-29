@@ -4,70 +4,70 @@ This repository contains shared Renovate configuration presets for consistent de
 
 ## 🚀 Quick Start
 
-Add to your `renovate.json`, pinned to a release tag (see Releases):
+Add to your `renovate.json`:
 
 ```json
 {
-  "extends": ["github>trowaflo/renovate-config#vX.Y.Z"]
+  "extends": ["github>trowaflo/renovate-config"]
 }
 ```
 
-The tag also pins the sub-presets that `default.json` extends. Renovate proposes each new tag.
+Presets are read from `main`: a merged change applies to every repository at its next Renovate run.
 
 ## 📦 Available Presets
 
 ### 🎯 default
 
 ```json
-"extends": ["github>trowaflo/renovate-config:default.json#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:default.json"]
 ```
 
 ### 🎯 ansible
 
 ```json
-"extends": ["github>trowaflo/renovate-config:ansible.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:ansible.json5"]
 ```
 
 ### 🎯 ci
 
 ```json
-"extends": ["github>trowaflo/renovate-config:ci.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:ci.json5"]
 ```
 
 ### 🎯 docker
 
 ```json
-"extends": ["github>trowaflo/renovate-config:docker.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:docker.json5"]
 ```
 
 ### 🎯 git-ops
 
 ```json
-"extends": ["github>trowaflo/renovate-config:git-ops.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:git-ops.json5"]
 ```
 
 ### 🎯 helm
 
 ```json
-"extends": ["github>trowaflo/renovate-config:helm.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:helm.json5"]
 ```
 
 ### 🎯 kubernetes
 
 ```json
-"extends": ["github>trowaflo/renovate-config:kubernetes.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:kubernetes.json5"]
 ```
 
 ### 🎯 no_category
 
 ```json
-"extends": ["github>trowaflo/renovate-config:no_category.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:no_category.json5"]
 ```
 
 ### 🎯 renovate
 
 ```json
-"extends": ["github>trowaflo/renovate-config:renovate.json5#vX.Y.Z"]
+"extends": ["github>trowaflo/renovate-config:renovate.json5"]
 ```
 
 ## 📋 Preset Details
