@@ -13,7 +13,7 @@
     },
     {
       // Git roles pinned as `version: "<sha>"  # <tag>`: the native
-      // ansible-galaxy manager reads the SHA as a version and cannot update it.
+      // ansible-galaxy manager cannot update that form.
       // github-tags, unlike git-tags, gives the release date that
       // minimumReleaseAge needs.
       "customType": "regex",
@@ -24,6 +24,19 @@
         "-\\s+name:\\s+(?<depName>\\S+)\\s+src:\\s+git@github\\.com:(?<packageName>\\S+?)\\.git\\s+scm:\\s+git\\s+version:\\s+\"(?<currentDigest>[0-9a-f]{40})\"\\s+#\\s+(?<currentValue>\\S+)"
       ],
       "datasourceTemplate": "github-tags"
+    },
+    {
+      // Git collections pinned the same way. The template rewrites the entry: by default
+      // Renovate replaces the first occurrence of the tag, which can be in the repository name.
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)requirements\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "- name: https://github\\.com/(?<depName>\\S+?)\\.git\\n(?<indentation>\\s+)type: git\\n\\s+version: \"(?<currentDigest>[0-9a-f]{40})\"  # (?<currentValue>\\S+)"
+      ],
+      "autoReplaceStringTemplate": "- name: https://github.com/{{{depName}}}.git\n{{{indentation}}}type: git\n{{{indentation}}}version: \"{{{newDigest}}}\"  # {{{newValue}}}",
+      "datasourceTemplate": "github-tags"
     }
   ],
   "packageRules": [
@@ -32,22 +45,22 @@
       "matchCurrentValue": "/^[0-9a-f]{40}$/",
       "enabled": false
     },
-    // Ansible roles pinned by SHA - Patch and Minor
+    // Ansible roles and collections pinned by SHA - Patch and Minor
     {
       "matchManagers": ["custom.regex"],
       "matchDatasources": ["github-tags"],
       "matchFileNames": ["**/requirements.yml", "**/requirements.yaml"],
       "matchUpdateTypes": ["patch", "minor"],
-      "groupName": "Ansible roles (non-major)",
+      "groupName": "Ansible roles and collections (non-major)",
       "commitMessagePrefix": "chore(ansible-galaxy):"
     },
-    // Ansible roles pinned by SHA - Major
+    // Ansible roles and collections pinned by SHA - Major
     {
       "matchManagers": ["custom.regex"],
       "matchDatasources": ["github-tags"],
       "matchFileNames": ["**/requirements.yml", "**/requirements.yaml"],
       "matchUpdateTypes": ["major"],
-      "groupName": "Ansible roles (major)",
+      "groupName": "Ansible roles and collections (major)",
       "commitMessagePrefix": "chore(ansible-galaxy)!:"
     }
   ]

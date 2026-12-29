@@ -174,5 +174,27 @@
       { "depName": "package_management", "packageName": "trowaflo/ansible-role-package-management", "currentDigest": "c284c7a89a87eeecab43f047768e4b27407da53c", "currentValue": "v1.2.0", "datasource": "github-tags" },
       { "depName": "user_management", "packageName": "trowaflo/ansible-role-user-management", "currentDigest": "a5292918bc3ec87ed5295529681f19ee0a1b0037", "currentValue": "v1.2.1", "datasource": "github-tags" }
     ]
+  },
+  {
+    "why": "git collections pinned by SHA with a tag comment (MyRaspberry)",
+    "preset": "ansible.json5", "manager": 2,
+    "fixture": "MyRaspberry/requirements.yml",
+    "deps": [
+      { "depName": "ansible-collections/community.general", "indentation": "    ", "currentDigest": "cc761228a823927e5e9e85a6d8b0683aa0269ddd", "currentValue": "14.1.0", "datasource": "github-tags" },
+      { "depName": "ansible-collections/ansible.posix", "indentation": "    ", "currentDigest": "e98d9a0756458be1ac710988498000973889075c", "currentValue": "2.2.2", "datasource": "github-tags" }
+    ]
+  },
+  {
+    "why": "update of a git collection whose repository name contains the tag",
+    "preset": "ansible.json5", "manager": 2,
+    "inline": {
+      "path": "requirements.yml",
+      "content": "collections:\n  - name: https://github.com/example/collection-1.2.3.git\n    type: git\n    version: \"cc761228a823927e5e9e85a6d8b0683aa0269ddd\"  # 1.2.3\n"
+    },
+    "deps": [
+      { "depName": "example/collection-1.2.3", "indentation": "    ", "currentDigest": "cc761228a823927e5e9e85a6d8b0683aa0269ddd", "currentValue": "1.2.3", "datasource": "github-tags" }
+    ],
+    "update": { "newValue": "1.3.0", "newDigest": "e98d9a0756458be1ac710988498000973889075c" },
+    "updated": "collections:\n  - name: https://github.com/example/collection-1.2.3.git\n    type: git\n    version: \"e98d9a0756458be1ac710988498000973889075c\"  # 1.3.0\n"
   }
 ]

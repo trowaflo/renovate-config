@@ -22,6 +22,34 @@ const toRegExp = (pattern) => {
 const reaches = (patterns, path) => patterns.some((p) => toRegExp(p).test(path));
 const render = (tpl, groups) => tpl.replace(/{{\s*(\w+)\s*}}/g, (_, k) => groups[k] ?? '');
 
+const extract = (manager, content) => {
+  const matches = [];
+  for (const s of manager.matchStrings) {
+    for (const m of content.matchAll(new RegExp(s, 'g'))) {
+      const dep = Object.fromEntries(Object.entries(m.groups).filter(([, v]) => v !== undefined));
+      for (const [key, tpl] of Object.entries(manager)) {
+        const field = key.match(/^(\w+)Template$/)?.[1];
+        if (field && field !== 'autoReplaceString') dep[field] = render(tpl, dep);
+      }
+      delete dep.registryDomain;
+      delete dep.namespace;
+      delete dep.chart;
+      matches.push({ text: m[0], dep });
+    }
+  }
+  return matches;
+};
+
+// Same rule as doAutoReplace in Renovate: the template if there is one, else the first
+// occurrence of the current value, then of the current digest, in the whole match.
+const replace = (manager, { text, dep }, update) => {
+  const tpl = manager.autoReplaceStringTemplate;
+  if (tpl) return tpl.replace(/{{{(\w+)}}}/g, (_, k) => ({ ...dep, ...update })[k]);
+  return text
+    .replace(dep.currentValue, () => update.newValue)
+    .replace(dep.currentDigest, () => update.newDigest);
+};
+
 for (const c of cases) {
   test(`${c.preset} ${c.manager}: ${c.why}`, () => {
     const preset = JSON5.parse(read(c.preset));
@@ -34,21 +62,12 @@ for (const c of cases) {
     const content = c.inline ? c.inline.content : read(`test/fixtures/${c.fixture}`);
     assert.ok(reaches(manager.managerFilePatterns, path), `manager ${c.manager} does not reach ${path}`);
 
-    const deps = [];
-    for (const s of manager.matchStrings) {
-      for (const m of content.matchAll(new RegExp(s, 'g'))) {
-        const g = Object.fromEntries(Object.entries(m.groups).filter(([, v]) => v !== undefined));
-        for (const [key, tpl] of Object.entries(manager)) {
-          const field = key.match(/^(\w+)Template$/)?.[1];
-          if (field) g[field] = render(tpl, g);
-        }
-        delete g.registryDomain;
-        delete g.namespace;
-        delete g.chart;
-        deps.push(g);
-      }
-    }
-    assert.deepEqual(deps, c.deps);
+    const matches = extract(manager, content);
+    assert.deepEqual(matches.map((m) => m.dep), c.deps);
+
+    if (!c.update) return;
+    const updated = matches.reduce((text, m) => text.replace(m.text, () => replace(manager, m, c.update)), content);
+    assert.equal(updated, c.updated);
   });
 }
 
