@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A collection of shared [Renovate](https://docs.renovatebot.com/) configuration presets published at `github>trowaflo/renovate-config`. Consumers extend these presets in their own `renovate.json`, pinned to a release tag (`github>trowaflo/renovate-config#vX.Y.Z`); release-please tags `main` and Renovate proposes each new tag to consumers.
+A collection of shared [Renovate](https://docs.renovatebot.com/) configuration presets published at `github>trowaflo/renovate-config`. Consumers extend these presets in their own `renovate.json`, without a tag: Renovate reads them from `main`, so a merged change applies to every consumer at its next run.
 
 ## Files at a glance
 
@@ -54,5 +54,5 @@ npx --yes renovate-config-validator --strict *.json*
 
 1. Create `<name>.json5` at the repo root.
 2. Follow the non-major / major split pattern used by existing presets.
-3. Reference the new preset from `default.json`'s `extends` array if it should apply globally, with the current tag and the release-please marker: `"github>trowaflo/renovate-config:<name>.json5#vX.Y.Z", // x-release-please-version`. Without a tag, Renovate resolves a sub-preset from `main` even for consumers pinned to a release.
+3. Reference the new preset from `default.json`'s `extends` array if it should apply globally: `"github>trowaflo/renovate-config:<name>.json5"`.
 4. Run `python3 scripts/readme.py` and commit `README.md` in the same PR; `docs.yml` fails otherwise.
