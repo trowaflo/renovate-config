@@ -12,7 +12,7 @@
       "datasourceTemplate": "github-releases"
     },
     {
-      // Git roles pinned as `version: "<sha>"  # <tag>`: the native
+      // Git roles and collections pinned as `version: "<sha>"  # <tag>`: the native
       // ansible-galaxy manager cannot update that form.
       // github-tags, unlike git-tags, gives the release date that
       // minimumReleaseAge needs.
@@ -21,21 +21,8 @@
         "/(^|/)requirements\\.ya?ml$/"
       ],
       "matchStrings": [
-        "-\\s+name:\\s+(?<depName>\\S+)\\s+src:\\s+git@github\\.com:(?<packageName>\\S+?)\\.git\\s+scm:\\s+git\\s+version:\\s+\"(?<currentDigest>[0-9a-f]{40})\"\\s+#\\s+(?<currentValue>\\S+)"
+        "github\\.com[:/](?<depName>\\S+?)\\.git\\s+(?:scm|type):\\s+git\\s+version:\\s+\"(?<currentDigest>[0-9a-f]{40})\"\\s+#\\s+(?<currentValue>\\S+)"
       ],
-      "datasourceTemplate": "github-tags"
-    },
-    {
-      // Git collections pinned the same way. The template rewrites the entry: by default
-      // Renovate replaces the first occurrence of the tag, which can be in the repository name.
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/(^|/)requirements\\.ya?ml$/"
-      ],
-      "matchStrings": [
-        "- name: https://github\\.com/(?<depName>\\S+?)\\.git\\n(?<indentation>\\s+)type: git\\n\\s+version: \"(?<currentDigest>[0-9a-f]{40})\"  # (?<currentValue>\\S+)"
-      ],
-      "autoReplaceStringTemplate": "- name: https://github.com/{{{depName}}}.git\n{{{indentation}}}type: git\n{{{indentation}}}version: \"{{{newDigest}}}\"  # {{{newValue}}}",
       "datasourceTemplate": "github-tags"
     }
   ],
