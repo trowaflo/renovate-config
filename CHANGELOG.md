@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/trowaflo/renovate-config/compare/v1.0.1...v1.1.0) (2026-12-29)
+
+
+### Features
+
+* **ansible:** update collections pinned by commit ([#54](https://github.com/trowaflo/renovate-config/issues/54)) ([81a4ad1](https://github.com/trowaflo/renovate-config/commit/81a4ad1badb3534cd98c662d1f507170794c5dde))
+
 ## [1.0.1](https://github.com/trowaflo/renovate-config/compare/v1.0.0...v1.0.1) (2026-10-25)
 
 
